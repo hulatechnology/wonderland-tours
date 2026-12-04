@@ -134,7 +134,7 @@ export default function Home() {
       </section>
 
       {/* How booking works */}
-      <section className="border-t border-brand-honey/30 bg-brand-sand py-16 text-brand-dark">
+      <section className="bg-white py-16 text-brand-dark">
         <div className="mx-auto max-w-5xl px-4">
           <h2 className="text-center text-3xl font-medium sm:text-4xl">How booking works</h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-3">
