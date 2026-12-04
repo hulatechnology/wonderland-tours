@@ -70,18 +70,18 @@ export default function Home() {
       </section>
 
       {/* Reasons */}
-      <section className="border-b border-black/5 bg-brand-sand">
+      <section className="bg-brand-dark">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
           {REASONS.map(({ Icon, lead, title, body }) => (
             <div key={title} className="flex gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-honey/20 text-brand-accent">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-brand-honey">
                 <Icon className="h-6 w-6" />
               </span>
               <div>
-                <h2 className="text-lg font-medium text-brand-dark">
-                  <span className="text-brand-accent">{lead}</span> {title}
+                <h2 className="text-lg font-medium text-white">
+                  <span className="text-brand-honey">{lead}</span> {title}
                 </h2>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-600">{body}</p>
+                <p className="mt-1 text-sm leading-relaxed text-neutral-300">{body}</p>
               </div>
             </div>
           ))}
@@ -134,7 +134,7 @@ export default function Home() {
       </section>
 
       {/* How booking works */}
-      <section className="bg-brand-dark py-16 text-white">
+      <section className="border-t border-brand-honey/30 bg-brand-sand py-16 text-brand-dark">
         <div className="mx-auto max-w-5xl px-4">
           <h2 className="text-center text-3xl font-medium sm:text-4xl">How booking works</h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-3">
@@ -144,7 +144,7 @@ export default function Home() {
                   {i + 1}
                 </span>
                 <h3 className="mt-3 text-lg font-medium">{s.title}</h3>
-                <p className="mt-1 text-sm text-neutral-300">{s.body}</p>
+                <p className="mt-1 text-sm text-neutral-600">{s.body}</p>
               </li>
             ))}
           </ol>
