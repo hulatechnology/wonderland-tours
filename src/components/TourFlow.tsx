@@ -1,5 +1,6 @@
 import type { TourStop } from "@/data/types";
 import { StarIcon } from "@/components/Icons";
+import SectionTag from "@/components/SectionTag";
 
 // "Photo stop facing the Twelve Apostles (15 min)" -> ["Photo stop facing the Twelve Apostles", "15 min"]
 function splitTime(detail?: string): [string | undefined, string | undefined] {
@@ -9,9 +10,10 @@ function splitTime(detail?: string): [string | undefined, string | undefined] {
 }
 
 // Top-to-bottom timeline of the stops on a tour, joined by a line.
-export default function TourFlow({ stops }: { stops: TourStop[] }) {
+export default function TourFlow({ stops, tag }: { stops: TourStop[]; tag?: string }) {
   return (
     <div className="mt-10">
+      {tag && <SectionTag n={tag} inline />}
       <h2 className="text-xl font-medium text-brand-dark">The flow of the day</h2>
       <ol className="mt-5">
         {stops.map((stop, i) => {

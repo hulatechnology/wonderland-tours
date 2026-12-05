@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { formatRand } from "@/lib/price";
+import SectionTag from "@/components/SectionTag";
 
 // Phones only: a bar fixed to the bottom of the screen with the price and a Book button that jumps to
 // the booking box. It hides while the booking box itself is on screen.
@@ -27,6 +28,7 @@ export default function MobileBookingBar({ price }: { price: number | null }) {
           bookingVisible ? "translate-y-full" : "translate-y-0"
         }`}
       >
+        <SectionTag n="5.4" className="-top-2.5 left-2" />
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
           <div>
             {price === null ? (

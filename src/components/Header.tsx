@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Logo from "@/components/Logo";
+import SectionTag from "@/components/SectionTag";
 import { waLink, GENERAL_ENQUIRY_MESSAGE } from "@/lib/whatsapp";
 
 const NAV_LINKS = [
@@ -20,6 +21,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-black/5 bg-white/95 backdrop-blur-sm">
+      <SectionTag n="5.1" className="-bottom-2.5 left-1/2 -translate-x-1/2" />
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link href="/" onClick={() => setOpen(false)} aria-label="Cape Wonderland Tours home">
           <Logo />

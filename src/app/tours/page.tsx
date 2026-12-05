@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import TourCard from "@/components/TourCard";
 import { tours } from "@/data/tours";
+import SectionTag from "@/components/SectionTag";
 
 export const metadata: Metadata = {
   title: "Tours | Cape Wonderland Tours",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export default function ToursPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <SectionTag n="3" inline />
       <h1 className="text-4xl font-medium text-brand-dark">Our tours</h1>
       <p className="mt-3 max-w-2xl text-neutral-600">
         Every tour is private, for 2 to 4 people, with free pickup in the Cape Town city centre.

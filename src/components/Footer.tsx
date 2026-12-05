@@ -1,12 +1,14 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import SectionTag from "@/components/SectionTag";
 import { tours } from "@/data/tours";
 import { EMAIL, PEOPLE } from "@/lib/site";
 import { waLink, GENERAL_ENQUIRY_MESSAGE } from "@/lib/whatsapp";
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-dark text-neutral-300">
+    <footer className="relative bg-brand-dark text-neutral-300">
+      <SectionTag n="5.2" />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 md:grid-cols-4">
         <div>
           <Logo light />
