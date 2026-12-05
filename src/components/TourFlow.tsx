@@ -13,8 +13,7 @@ function splitTime(detail?: string): [string | undefined, string | undefined] {
 export default function TourFlow({ stops, tag }: { stops: TourStop[]; tag?: string }) {
   return (
     <div className="mt-10">
-      {tag && <SectionTag n={tag} inline />}
-      <h2 className="text-xl font-medium text-brand-dark">The flow of the day</h2>
+      <h2 className="text-xl font-medium text-brand-dark">{tag && <SectionTag n={tag} />}The flow of the day</h2>
       <ol className="mt-5">
         {stops.map((stop, i) => {
           const isLast = i === stops.length - 1;

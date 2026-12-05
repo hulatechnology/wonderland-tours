@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Stepper from "@/components/Stepper";
 import DiscountChips from "@/components/DiscountChips";
+import SectionTag from "@/components/SectionTag";
 import { formatRand } from "@/lib/price";
 import { bookingMessage, tourEnquiryMessage, waLink } from "@/lib/whatsapp";
 import type { Tour } from "@/data/types";
@@ -16,7 +17,7 @@ function todayISO() {
 const inputClass =
   "mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2.5 text-sm text-brand-dark outline-none transition focus:border-brand-accent focus:ring-2 focus:ring-brand-honey/40";
 
-export default function TourBooking({ tour }: { tour: Tour }) {
+export default function TourBooking({ tour, tag }: { tour: Tour; tag?: string }) {
   const [optionIndex, setOptionIndex] = useState(0);
   const [date, setDate] = useState("");
   const [adults, setAdults] = useState(2);
@@ -47,7 +48,7 @@ export default function TourBooking({ tour }: { tour: Tour }) {
 
   return (
     <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm">
-      <h2 className="text-xl font-medium text-brand-dark">Book this tour</h2>
+      <h2 className="text-xl font-medium text-brand-dark">{tag && <SectionTag n={tag} />}Book this tour</h2>
       <div className="mt-2 border-b border-black/10 pb-4">
         {option.fromZAR === null ? (
           <span className="text-2xl font-bold text-brand-accent">Price on request</span>

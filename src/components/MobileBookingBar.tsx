@@ -28,7 +28,7 @@ export default function MobileBookingBar({ price }: { price: number | null }) {
           bookingVisible ? "translate-y-full" : "translate-y-0"
         }`}
       >
-        <SectionTag n="5.4" className="-top-2.5 left-2" />
+        <SectionTag n="5.4" mode="corner" className="-top-3.5 left-3" />
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
           <div>
             {price === null ? (

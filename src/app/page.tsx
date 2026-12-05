@@ -6,7 +6,7 @@ import { tours, fromPrice } from "@/data/tours";
 import { formatRand } from "@/lib/price";
 import { PeopleIcon, CarIcon, PinIcon } from "@/components/Icons";
 import { waLink, GENERAL_ENQUIRY_MESSAGE } from "@/lib/whatsapp";
-import SectionTag from "@/components/SectionTag";
+import SectionTag, { TagRow } from "@/components/SectionTag";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -41,13 +41,12 @@ export default function Home() {
           className="object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
-        <SectionTag n="1.1" />
         <div className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-32">
           <p className="mb-4 inline-flex items-center rounded-full bg-brand-honey px-4 py-1.5 text-sm font-bold text-brand-dark shadow">
             Private tours from {formatRand(lowest)} pp
           </p>
           <h1 className="max-w-2xl text-4xl font-medium leading-tight sm:text-6xl">
-            Private day tours of the Cape, with a local guide.
+            <SectionTag n="1.1" />Private day tours of the Cape, with a local guide.
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/85">
             Cape Point, the Winelands, the Big Five and more, from our home in Muizenberg.
@@ -72,8 +71,8 @@ export default function Home() {
       </section>
 
       {/* Reasons */}
-      <section className="relative bg-brand-dark">
-        <SectionTag n="1.2" />
+      <section className="bg-brand-dark">
+        <TagRow n="1.2" className="mx-auto max-w-6xl px-4 pt-6 -mb-6" />
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
           {REASONS.map(({ Icon, lead, title, body }) => (
             <div key={title} className="flex gap-4">
@@ -92,24 +91,22 @@ export default function Home() {
       </section>
 
       {/* Tours */}
-      <section className="relative mx-auto max-w-6xl px-4 py-20">
-        <SectionTag n="1.3" />
+      <section className="mx-auto max-w-6xl px-4 py-20">
         <div className="mb-10 text-center">
-          <h2 className="text-3xl font-medium text-brand-dark sm:text-4xl">Our tours</h2>
+          <h2 className="text-3xl font-medium text-brand-dark sm:text-4xl"><SectionTag n="1.3" />Our tours</h2>
           <p className="mx-auto mt-3 max-w-xl text-neutral-600">
             Full and half-day tours across the Western Cape. Prices are per person.
           </p>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[...tours].sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).map((tour) => (
-            <TourCard key={tour.slug} tour={tour} featured={tour.featured} />
+            <TourCard key={tour.slug} tour={tour} featured={tour.featured} number={`3.${tours.indexOf(tour) + 1}`} />
           ))}
         </div>
       </section>
 
       {/* Meet your hosts */}
-      <section className="relative bg-brand-sand py-20">
-        <SectionTag n="1.4" />
+      <section className="bg-brand-sand py-20">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 md:grid-cols-2 md:gap-16">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
             <Image
@@ -121,7 +118,7 @@ export default function Home() {
             />
           </div>
           <div>
-            <h2 className="text-3xl font-medium text-brand-dark sm:text-4xl">Meet Andre &amp; Alyson</h2>
+            <h2 className="text-3xl font-medium text-brand-dark sm:text-4xl"><SectionTag n="1.4" />Meet Andre &amp; Alyson</h2>
             <p className="mt-5 leading-relaxed text-neutral-700">
               Andre is your guide and driver. He loves sharing the history, the wildlife and the
               flowers of the Western Cape with people from all over the world. Alyson looks after
@@ -139,10 +136,9 @@ export default function Home() {
       </section>
 
       {/* How booking works */}
-      <section className="relative bg-white py-16 text-brand-dark">
-        <SectionTag n="1.5" />
+      <section className="bg-white py-16 text-brand-dark">
         <div className="mx-auto max-w-5xl px-4">
-          <h2 className="text-center text-3xl font-medium sm:text-4xl">How booking works</h2>
+          <h2 className="text-center text-3xl font-medium sm:text-4xl"><SectionTag n="1.5" />How booking works</h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-3">
             {STEPS.map((s, i) => (
               <li key={s.title} className="text-center">

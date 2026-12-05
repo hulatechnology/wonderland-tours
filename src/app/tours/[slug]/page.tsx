@@ -10,7 +10,7 @@ import GuestGallery from "@/components/GuestGallery";
 import { formatRand, PRICING_RULES } from "@/lib/price";
 import DiscountChips from "@/components/DiscountChips";
 import MobileBookingBar from "@/components/MobileBookingBar";
-import SectionTag from "@/components/SectionTag";
+import SectionTag, { TagRow } from "@/components/SectionTag";
 import { ClockIcon, CalendarIcon, PeopleIcon, TagIcon, AlertIcon } from "@/components/Icons";
 
 export function generateStaticParams() {
@@ -92,20 +92,19 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
           style={tour.imagePosition ? { objectPosition: tour.imagePosition } : undefined}
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-transparent" />
-        <SectionTag n={n(1)} />
-        <SectionTag n={`3.${index + 1}`} className="right-2 top-2 !text-sm" />
+        <SectionTag n={`3.${index + 1}`} mode="corner" className="right-3 top-3 !text-base" />
         <div className="relative mx-auto w-full max-w-6xl px-4 pb-10 pt-28">
           <Link href="/tours" className="text-sm text-white/80 hover:text-white">
             ← All tours
           </Link>
-          <h1 className="mt-2 text-4xl font-medium sm:text-5xl">{tour.name}</h1>
+          <h1 className="mt-2 text-4xl font-medium sm:text-5xl"><SectionTag n={n(1)} />{tour.name}</h1>
           <p className="mt-3 max-w-2xl text-lg text-white/90">{tour.tagline}</p>
         </div>
       </section>
 
       {/* Facts bar */}
-      <div className="relative border-b border-black/5 bg-brand-sand">
-        <SectionTag n={n(2)} className="left-1 top-0.5" />
+      <div className="border-b border-black/5 bg-brand-sand">
+        <TagRow n={n(2)} className="mx-auto max-w-6xl px-4 pt-4 -mb-3" />
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-5 sm:grid-cols-4">
           {facts.map(({ Icon, label, value }) => (
             <div key={label} className="flex items-start gap-2.5">
@@ -126,7 +125,7 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
 
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 lg:grid-cols-[1fr_380px]">
         <div className="min-w-0">
-          <SectionTag n={n(3)} inline />
+          <TagRow n={n(3)} />
           <div className="flex flex-wrap gap-2">
             {tour.highlights.map((h) => (
               <span key={h} className="rounded-full bg-brand-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-brand-honey/40">
@@ -136,13 +135,13 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
           </div>
 
           <div className="mt-6">
-            <SectionTag n={n(4)} inline />
+            <TagRow n={n(4)} />
             <p className="text-lg leading-relaxed text-neutral-700">{tour.intro}</p>
           </div>
 
           {tour.alerts && (
             <div className="mt-6 space-y-2">
-              <SectionTag n={n(5)} inline className="!mb-0" />
+              <TagRow n={n(5)} className="-mb-2" />
               {tour.alerts.map((a) => (
                 <div key={a} className="flex gap-3 rounded-xl border border-brand-honey bg-brand-honey/10 px-4 py-3 text-sm font-medium text-brand-dark">
                   <AlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" />
@@ -156,8 +155,7 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
 
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
             <div>
-              <SectionTag n={n(7)} inline />
-              <h2 className="text-xl font-medium text-brand-dark">What&apos;s included</h2>
+              <h2 className="text-xl font-medium text-brand-dark"><SectionTag n={n(7)} />What&apos;s included</h2>
               <ul className="mt-3 space-y-2 text-sm text-neutral-600">
                 {tour.included.map((item) => (
                   <li key={item} className="flex gap-2"><Check /><Labelled text={item} /></li>
@@ -165,8 +163,7 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
               </ul>
             </div>
             <div>
-              <SectionTag n={n(8)} inline />
-              <h2 className="text-xl font-medium text-brand-dark">Not included</h2>
+              <h2 className="text-xl font-medium text-brand-dark"><SectionTag n={n(8)} />Not included</h2>
               <ul className="mt-3 space-y-2 text-sm text-neutral-600">
                 {tour.notIncluded.map((item) => (
                   <li key={item} className="flex gap-2"><Cross /><span>{item}</span></li>
@@ -177,8 +174,7 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
 
           {tour.extras && (
             <div className="mt-8">
-              <SectionTag n={n(9)} inline />
-              <h2 className="text-xl font-medium text-brand-dark">Optional extras (additional charges)</h2>
+              <h2 className="text-xl font-medium text-brand-dark"><SectionTag n={n(9)} />Optional extras (additional charges)</h2>
               <ul className="mt-3 space-y-1.5 text-sm text-neutral-600">
                 {tour.extras.map((e) => (
                   <li key={e} className="flex gap-2"><span className="text-brand-accent">+</span><span>{e}</span></li>
@@ -188,8 +184,7 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
           )}
 
           <div className="mt-8">
-            <SectionTag n={n(10)} inline />
-            <h2 className="text-xl font-medium text-brand-dark">What to bring</h2>
+            <h2 className="text-xl font-medium text-brand-dark"><SectionTag n={n(10)} />What to bring</h2>
             <ul className="mt-3 space-y-1.5 text-sm text-neutral-600">
               {tour.bring.map((b) => (
                 <li key={b} className="flex gap-2"><span className="text-brand-accent">•</span><span>{b}</span></li>
@@ -198,8 +193,7 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
           </div>
 
           <div className="mt-8 rounded-2xl bg-brand-sand p-5">
-            <SectionTag n={n(11)} inline />
-            <h2 className="text-xl font-medium text-brand-dark">Prices</h2>
+            <h2 className="text-xl font-medium text-brand-dark"><SectionTag n={n(11)} />Prices</h2>
             <table className="mt-3 w-full text-sm">
               <tbody>
                 {tour.options.map((o) => (
@@ -231,15 +225,13 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
 
           {tour.gallery.length > 1 && (
             <div className="mt-10">
-              <SectionTag n={n(12)} inline />
-              <h2 className="mb-4 text-xl font-medium text-brand-dark">Photos</h2>
+              <h2 className="mb-4 text-xl font-medium text-brand-dark"><SectionTag n={n(12)} />Photos</h2>
               <GuestGallery photos={tour.gallery} gridClassName="grid grid-cols-2 gap-3 sm:grid-cols-3" />
             </div>
           )}
 
           <div className="mt-10">
-            <SectionTag n={n(13)} inline />
-            <h2 className="text-xl font-medium text-brand-dark">Questions</h2>
+            <h2 className="text-xl font-medium text-brand-dark"><SectionTag n={n(13)} />Questions</h2>
             <div className="mt-3 divide-y divide-black/10 border-y border-black/10">
               {tour.faqs.map((f) => (
                 <details key={f.q} className="group py-3">
@@ -255,7 +247,7 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
 
           {tour.notes && (
             <ul className="mt-6 space-y-1 text-xs text-neutral-500">
-              <li><SectionTag n={n(14)} inline className="!mb-1" /></li>
+              <li><TagRow n={n(14)} className="-mb-1" /></li>
               {tour.notes.map((n) => (
                 <li key={n}>{n}</li>
               ))}
@@ -264,20 +256,18 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
         </div>
 
         <aside id="book" className="scroll-mt-20 lg:sticky lg:top-24 lg:h-fit lg:self-start">
-          <SectionTag n={n(15)} inline />
-          <TourBooking tour={tour} />
+          <TourBooking tour={tour} tag={n(15)} />
         </aside>
       </div>
 
       <MobileBookingBar price={price} />
 
-      <section className="relative bg-brand-sand py-14">
-        <SectionTag n={n(16)} />
+      <section className="bg-brand-sand py-14">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-2xl font-medium text-brand-dark">You might also like</h2>
+          <h2 className="text-2xl font-medium text-brand-dark"><SectionTag n={n(16)} />You might also like</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {(suggestions.length ? suggestions : related).map((t) => (
-              <TourCard key={t.slug} tour={t} />
+              <TourCard key={t.slug} tour={t} number={`3.${tours.indexOf(t) + 1}`} />
             ))}
           </div>
         </div>

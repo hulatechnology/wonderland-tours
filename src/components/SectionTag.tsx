@@ -3,20 +3,36 @@
 export const SHOW_SECTION_NUMBERS = true;
 
 const base =
-  "pointer-events-none z-50 rounded-md bg-rose-600 px-1.5 py-0.5 font-mono text-[11px] font-bold leading-none text-white shadow ring-1 ring-white/70";
+  "pointer-events-none z-50 rounded-md bg-rose-600 px-2 py-1 font-mono text-sm font-bold leading-none tracking-tight text-white shadow ring-1 ring-white/70 not-italic";
 
-// Absolute: pins to a corner of the nearest positioned parent (give the parent `relative`).
-// Inline: sits in the page flow just above the section, for sections without room to pin to.
+// inline: inside a heading, just before its text (the default).
+// above:  on its own line just above a section that has no heading.
+// corner: pinned to a corner of the nearest positioned parent (give the parent `relative`).
 export default function SectionTag({
   n,
-  className = "left-2 top-2",
-  inline = false,
+  mode = "inline",
+  className = "",
 }: {
   n: string;
+  mode?: "inline" | "above" | "corner";
   className?: string;
-  inline?: boolean;
 }) {
   if (!SHOW_SECTION_NUMBERS) return null;
-  if (inline) return <span className={`${base} mb-2 inline-block w-fit ${className}`}>{n}</span>;
-  return <span className={`${base} absolute ${className}`}>{n}</span>;
+  const place =
+    mode === "corner"
+      ? "absolute"
+      : mode === "above"
+        ? "mb-2 inline-block"
+        : "mr-2.5 inline-block -translate-y-[0.15em] align-middle";
+  return <span className={`${base} ${place} ${className}`}>{n}</span>;
+}
+
+// Block wrapper for "above" tags, so the tag sits on its own line.
+export function TagRow({ n, className = "" }: { n: string; className?: string }) {
+  if (!SHOW_SECTION_NUMBERS) return null;
+  return (
+    <div className={className}>
+      <SectionTag n={n} mode="above" />
+    </div>
+  );
 }

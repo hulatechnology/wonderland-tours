@@ -4,9 +4,10 @@ import type { Tour } from "@/data/types";
 import { fromPrice } from "@/data/tours";
 import { formatRand } from "@/lib/price";
 import { ClockIcon } from "@/components/Icons";
+import SectionTag from "@/components/SectionTag";
 
 // featured: the wide card that spans two columns at the top of the tour grids
-export default function TourCard({ tour, featured = false }: { tour: Tour; featured?: boolean }) {
+export default function TourCard({ tour, featured = false, number }: { tour: Tour; featured?: boolean; number?: string }) {
   const price = fromPrice(tour);
   const labels = tour.options.map((o) => o.label);
   const duration = labels.every((l) => /day/i.test(l) && !/route|&/i.test(l))
@@ -43,6 +44,7 @@ export default function TourCard({ tour, featured = false }: { tour: Tour; featu
       </div>
       <div className={`flex flex-1 flex-col ${featured ? "p-6" : "p-5"}`}>
         <h3 className={`font-medium text-brand-dark ${featured ? "text-2xl sm:text-3xl" : "text-xl"}`}>
+          {number && <SectionTag n={number} />}
           {tour.name}
         </h3>
         <p className={`mt-2 text-sm text-neutral-600 ${featured ? "sm:text-base" : "line-clamp-2"}`}>{tour.tagline}</p>

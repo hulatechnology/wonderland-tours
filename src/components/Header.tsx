@@ -21,11 +21,13 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-black/5 bg-white/95 backdrop-blur-sm">
-      <SectionTag n="5.1" className="-bottom-2.5 left-1/2 -translate-x-1/2" />
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" onClick={() => setOpen(false)} aria-label="Cape Wonderland Tours home">
-          <Logo />
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link href="/" onClick={() => setOpen(false)} aria-label="Cape Wonderland Tours home">
+            <Logo />
+          </Link>
+          <SectionTag n="5.1" className="!mr-0" />
+        </div>
 
         <nav className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((link) => (
