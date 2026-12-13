@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const FACTS = [
   { label: "Based in", value: "Muizenberg, on the False Bay coast" },
-  { label: "Group size", value: "Private tours for up to 4, bigger groups on request" },
+  { label: "Group size", value: "Private tours for 2 to 4, group tours of up to 12" },
   { label: "Vehicle", value: "Air-conditioned" },
   { label: "Tours", value: "Full and half-day tours, plus custom trips" },
 ];
@@ -31,17 +31,20 @@ export default function AboutPage() {
         <div className="space-y-5 text-lg leading-relaxed text-neutral-700">
           <TagRow n="2.2" className="-mb-3" />
           <p>
-            My name is Andre Steenkamp. I&apos;ve worked in tourism for a few years now, and I&apos;ve
-            been lucky to learn from some very experienced people along the way.
+            Hi, I am Andre Steenkamp and tourism is not just my job - it&apos;s my calling. For a
+            number of years I have learnt from experts in the Tourism Industry.
           </p>
           <p>
-            Being a tour guide is a calling I find very rewarding. I love meeting people from all
-            over the world, telling them about our rich history and our beautiful plants and
-            animals, and taking them on a Wonderland Tour around the Western Cape. My wife Alyson
-            supports me and looks after bookings.
+            Every day I get to do what I love: meet wonderful people from all over the world, share
+            our rich history and show off our beautiful animals, flora and fauna and take them on a
+            Wonderland Tour in and around the Western Cape.
           </p>
           <p>
-            We offer private tours for up to 4 people, and we&apos;re happy to arrange bigger groups.
+            I am supported by my wife Alyson, who&apos;s been in finance and business support in the
+            Environmental/Conservation Sector for many years.
+          </p>
+          <p>
+            We offer private tours for 2 to 4 people, and group tours of up to 12.
             We live in Muizenberg on the False Bay coast, which is close to many of the best
             places in the Cape.
           </p>

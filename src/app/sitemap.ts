@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/site";
 import { tours } from "@/data/tours";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/tours", "/about", "/contact"];
+  const pages = ["", "/tours", "/stay", "/about", "/contact"];
   return [
     ...pages.map((p) => ({ url: `${SITE_URL}${p}` })),
     ...tours.map((t) => ({ url: `${SITE_URL}/tours/${t.slug}` })),

@@ -48,6 +48,7 @@ export default function Footer() {
                 WhatsApp us
               </a>
             </li>
+            <li><Link href="/stay" className="hover:text-brand-honey">Stay with us</Link></li>
             <li><Link href="/about" className="hover:text-brand-honey">About us</Link></li>
           </ul>
         </div>

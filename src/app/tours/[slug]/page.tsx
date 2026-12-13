@@ -10,7 +10,9 @@ import GuestGallery from "@/components/GuestGallery";
 import { formatRand, PRICING_RULES } from "@/lib/price";
 import DiscountChips from "@/components/DiscountChips";
 import MobileBookingBar from "@/components/MobileBookingBar";
-import SectionTag, { TagRow } from "@/components/SectionTag";
+import SectionTag, { TagRow, Placeholder } from "@/components/SectionTag";
+
+const MIN_PHOTOS = 6;
 import { ClockIcon, CalendarIcon, PeopleIcon, TagIcon, AlertIcon } from "@/components/Icons";
 
 export function generateStaticParams() {
@@ -69,11 +71,13 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
 
   // Section numbers for client feedback: tour 3.1 is the first tour, its sections 3.1.1, 3.1.2, ...
   const n = (section: number) => `3.${index + 1}.${section}`;
+  // Agreed with the client: at least 6 photos per tour. Empty numbered spaces until they arrive.
+  const missingPhotos = Math.max(0, MIN_PHOTOS - tour.gallery.length);
 
   const facts = [
     { Icon: ClockIcon, label: "Duration", value: tour.options.map((o) => o.hours).filter((v, i, a) => a.indexOf(v) === i).join(" or ") },
     { Icon: CalendarIcon, label: "Start", value: firstOption.start ?? "Flexible" },
-    { Icon: PeopleIcon, label: "Group", value: "Private, 2 to 4 people" },
+    { Icon: PeopleIcon, label: "Group", value: "Private, 2 to 4 people, or group tours of up to 12" },
     { Icon: TagIcon, label: "Price", value: price === null ? "On request" : `From ${formatRand(price)} pp` },
   ];
 
@@ -81,18 +85,24 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
     <div>
       {/* Hero */}
       <section className="relative flex h-[380px] items-end sm:h-[440px] overflow-hidden bg-brand-dark text-white">
-        <Image
-          src={tour.image}
-          alt={tour.name}
-          fill
-          priority
-          quality={95}
-          sizes="100vw"
-          className="object-cover"
-          style={tour.imagePosition ? { objectPosition: tour.imagePosition } : undefined}
-        />
+        {tour.image ? (
+          <Image
+            src={tour.image}
+            alt={tour.name}
+            fill
+            priority
+            quality={95}
+            sizes="100vw"
+            className="object-cover"
+            style={tour.imagePosition ? { objectPosition: tour.imagePosition } : undefined}
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center border-4 border-dashed border-rose-300/70 text-sm font-medium text-white/70">
+            New main photo to come
+          </div>
+        )}
         <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-transparent" />
-        <SectionTag n={`3.${index + 1}`} mode="corner" className="right-3 top-3 !text-base" />
+        <SectionTag n={`3.${index + 1}`} mode="corner" open={!tour.image} className="right-3 top-3 !text-base" />
         <div className="relative mx-auto w-full max-w-6xl px-4 pb-10 pt-28">
           <Link href="/tours" className="text-sm text-white/80 hover:text-white">
             ← All tours
@@ -202,6 +212,11 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
                       <span className="font-semibold">{o.label}</span>
                       <span className="text-neutral-500"> · {o.hours}</span>
                       {o.priceNote && <span className="block text-xs text-neutral-500">{o.priceNote}</span>}
+                      {o.familyPrice && (
+                        <span className="mt-1 inline-block rounded-full bg-brand-honey px-3 py-1 text-xs font-bold text-brand-dark">
+                          Family of 4: {formatRand(o.familyPrice)}
+                        </span>
+                      )}
                     </td>
                     <td className="py-2 text-right font-bold text-brand-accent">
                       {o.fromZAR === null ? "On request" : `From ${formatRand(o.fromZAR)} pp`}
@@ -223,12 +238,26 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
             )}
           </div>
 
-          {tour.gallery.length > 1 && (
-            <div className="mt-10">
-              <h2 className="mb-4 text-xl font-medium text-brand-dark"><SectionTag n={n(12)} />Photos</h2>
+          <div className="mt-10">
+            <h2 className="mb-4 text-xl font-medium text-brand-dark">
+              <SectionTag n={n(12)} open={missingPhotos > 0} />Photos
+            </h2>
+            {tour.gallery.length > 0 && (
               <GuestGallery photos={tour.gallery} gridClassName="grid grid-cols-2 gap-3 sm:grid-cols-3" />
-            </div>
-          )}
+            )}
+            {missingPhotos > 0 && (
+              <div className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${tour.gallery.length > 0 ? "mt-3" : ""}`}>
+                {Array.from({ length: missingPhotos }, (_, i) => (
+                  <Placeholder
+                    key={i}
+                    n={`${n(12)}.${tour.gallery.length + i + 1}`}
+                    label="Photo to come"
+                    className="aspect-[4/3]"
+                  />
+                ))}
+              </div>
+            )}
+          </div>
 
           <div className="mt-10">
             <h2 className="text-xl font-medium text-brand-dark"><SectionTag n={n(13)} />Questions</h2>

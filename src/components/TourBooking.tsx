@@ -100,6 +100,11 @@ export default function TourBooking({ tour, tag }: { tour: Tour; tag?: string })
                 </div>
               </div>
               {o.priceNote && <p className="mt-1.5 text-xs text-neutral-600">{o.priceNote}</p>}
+              {o.familyPrice && (
+                <p className="mt-2 inline-block rounded-full bg-brand-honey px-3 py-1 text-xs font-bold text-brand-dark">
+                  Family of 4: {formatRand(o.familyPrice)}
+                </p>
+              )}
               {o.whatAwaits && active && (
                 <ul className="mt-2.5 list-disc space-y-1 pl-5 text-sm text-neutral-600">
                   {o.whatAwaits.map((line) => (

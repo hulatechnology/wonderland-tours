@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const REASONS = [
-  { Icon: PeopleIcon, lead: "Private,", title: "just your group", body: "Tours for 2 to 4 people in an air-conditioned vehicle. Bigger groups can be arranged." },
+  { Icon: PeopleIcon, lead: "Private,", title: "just your group", body: "Private tours for 2 to 4 people in an air-conditioned vehicle, and group tours of up to 12." },
   { Icon: CarIcon, lead: "Free", title: "city-centre pickup", body: "We collect you from your hotel in the Cape Town CBD, and further out for a small surcharge." },
   { Icon: PinIcon, lead: "Your day,", title: "your way", body: "Linger where you love it, skip what you don't. Every tour can be personalised." },
 ];
@@ -46,10 +46,10 @@ export default function Home() {
             Private tours from {formatRand(lowest)} pp
           </p>
           <h1 className="max-w-2xl text-4xl font-medium leading-tight sm:text-6xl">
-            <SectionTag n="1.1" />Private day tours of the Cape, with a local guide.
+            <SectionTag n="1.1" />Private day tours of the Western Cape, with a local guide.
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/85">
-            Cape Point, the Winelands, the Big Five and more, from our home in Muizenberg.
+            Cape Point, the Winelands, the Big Five and more, from our home in Muizenberg, Cape Town.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

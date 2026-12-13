@@ -10,6 +10,7 @@ import { waLink, GENERAL_ENQUIRY_MESSAGE } from "@/lib/whatsapp";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/tours", label: "Tours" },
+  { href: "/stay", label: "Stay" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

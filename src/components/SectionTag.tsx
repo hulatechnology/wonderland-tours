@@ -1,6 +1,7 @@
-// Section numbers for the client's feedback round (1.1 = home hero, 3.1.6 = Peninsula flow of the day, ...).
-// Set to false to hide every number on the site once feedback is done.
-export const SHOW_SECTION_NUMBERS = true;
+// Section numbers for the client's feedback (1.1 = home hero, 3.1.6 = Peninsula flow of the day, ...).
+// Only tags marked `open` (still waiting on the client) are shown. Set SHOW_ALL_SECTION_NUMBERS to true
+// to show every number again for a new feedback round.
+export const SHOW_ALL_SECTION_NUMBERS = false;
 
 const base =
   "pointer-events-none z-50 rounded-md bg-rose-600 px-2 py-1 font-mono text-sm font-bold leading-none tracking-tight text-white shadow ring-1 ring-white/70 not-italic";
@@ -12,12 +13,14 @@ export default function SectionTag({
   n,
   mode = "inline",
   className = "",
+  open = false,
 }: {
   n: string;
   mode?: "inline" | "above" | "corner";
   className?: string;
+  open?: boolean;
 }) {
-  if (!SHOW_SECTION_NUMBERS) return null;
+  if (!SHOW_ALL_SECTION_NUMBERS && !open) return null;
   const place =
     mode === "corner"
       ? "absolute"
@@ -28,11 +31,23 @@ export default function SectionTag({
 }
 
 // Block wrapper for "above" tags, so the tag sits on its own line.
-export function TagRow({ n, className = "" }: { n: string; className?: string }) {
-  if (!SHOW_SECTION_NUMBERS) return null;
+export function TagRow({ n, className = "", open = false }: { n: string; className?: string; open?: boolean }) {
+  if (!SHOW_ALL_SECTION_NUMBERS && !open) return null;
   return (
     <div className={className}>
-      <SectionTag n={n} mode="above" />
+      <SectionTag n={n} mode="above" open={open} />
+    </div>
+  );
+}
+
+// A numbered empty space for something the client still has to send (a photo, a price, a description).
+export function Placeholder({ n, label, className = "" }: { n: string; label: string; className?: string }) {
+  return (
+    <div
+      className={`relative flex items-center justify-center rounded-xl border-2 border-dashed border-rose-300 bg-rose-50/60 p-4 text-center text-sm font-medium text-rose-700 ${className}`}
+    >
+      <SectionTag n={n} mode="corner" open className="left-2 top-2" />
+      <span>{label}</span>
     </div>
   );
 }

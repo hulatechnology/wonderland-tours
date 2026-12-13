@@ -4,11 +4,12 @@ import type { Tour } from "@/data/types";
 import { fromPrice } from "@/data/tours";
 import { formatRand } from "@/lib/price";
 import { ClockIcon } from "@/components/Icons";
-import SectionTag from "@/components/SectionTag";
+import SectionTag, { Placeholder } from "@/components/SectionTag";
 
 // featured: the wide card that spans two columns at the top of the tour grids
 export default function TourCard({ tour, featured = false, number }: { tour: Tour; featured?: boolean; number?: string }) {
   const price = fromPrice(tour);
+  const familyPrice = tour.options.find((o) => o.familyPrice)?.familyPrice;
   const labels = tour.options.map((o) => o.label);
   const duration = labels.every((l) => /day/i.test(l) && !/route|&/i.test(l))
     ? labels.join(" or ")
@@ -26,14 +27,18 @@ export default function TourCard({ tour, featured = false, number }: { tour: Tou
           featured ? "aspect-[4/3] sm:aspect-[8/3]" : "aspect-[4/3]"
         }`}
       >
-        <Image
-          src={tour.image}
-          alt={tour.name}
-          fill
-          sizes={featured ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
-          className="object-cover transition duration-700 group-hover:scale-105"
-          style={tour.imagePosition ? { objectPosition: tour.imagePosition } : undefined}
-        />
+        {tour.image ? (
+          <Image
+            src={tour.image}
+            alt={tour.name}
+            fill
+            sizes={featured ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+            className="object-cover transition duration-700 group-hover:scale-105"
+            style={tour.imagePosition ? { objectPosition: tour.imagePosition } : undefined}
+          />
+        ) : (
+          <Placeholder n={number ?? ""} label="New photo to come" className="absolute inset-0 rounded-none" />
+        )}
         <span className="absolute left-3 top-3 rounded-full bg-brand-honey px-3 py-1 text-xs font-bold text-brand-dark shadow-sm">
           {tour.tag}
         </span>
@@ -48,6 +53,11 @@ export default function TourCard({ tour, featured = false, number }: { tour: Tou
           {tour.name}
         </h3>
         <p className={`mt-2 text-sm text-neutral-600 ${featured ? "sm:text-base" : "line-clamp-2"}`}>{tour.tagline}</p>
+        {familyPrice && (
+          <span className="mt-3 self-start rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white">
+            Family of 4: {formatRand(familyPrice)}
+          </span>
+        )}
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
           {price === null ? (
             <span className="rounded-full bg-brand-sand px-3.5 py-1.5 text-sm font-bold text-brand-accent ring-1 ring-brand-honey/50">Price on request</span>

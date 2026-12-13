@@ -10,7 +10,8 @@ export interface TourOption {
   hours: string; // "8 to 9 hours"
   start?: string; // "Starts 8:30 am, flexible"
   fromZAR: number | null; // per person; null = price on request
-  priceNote?: string; // e.g. "Transport only. Family of 4: R5,500"
+  priceNote?: string; // e.g. "Transport only"
+  familyPrice?: number; // flat price for a family of 4, shown as a gold badge
   whatAwaits?: string[];
 }
 
@@ -29,7 +30,7 @@ export interface Faq {
 export interface Tour {
   slug: string;
   name: string;
-  image: string;
+  image: string; // "" = photo still to come from the client (shows a numbered empty space)
   imagePosition?: string;
   tag: string; // short label shown on the card photo
   featured?: boolean; // shown as the wide card at the top of the tour grids
