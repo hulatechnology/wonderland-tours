@@ -57,8 +57,8 @@ export default function AboutPage() {
 
         <aside className="space-y-6">
           <TagRow n="2.3" className="-mb-4" />
-          <div className="relative aspect-square overflow-hidden rounded-2xl">
-            <Image src="/images/site/bee.jpg" alt="A bee on a yellow flower" fill sizes="300px" className="object-cover" />
+          <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">
+            <Image src="/images/site/andre-alyson.jpg" alt="Andre and Alyson Steenkamp" fill sizes="(min-width: 768px) 300px, 100vw" className="object-cover" />
           </div>
           <dl className="space-y-3 rounded-2xl bg-brand-sand p-5">
             {FACTS.map((f) => (
