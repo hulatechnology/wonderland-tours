@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatRand } from "@/lib/price";
+import { formatRand, formatUsd } from "@/lib/price";
 import SectionTag from "@/components/SectionTag";
 
 // Phones only: a bar fixed to the bottom of the screen with the price and a Book button that jumps to
@@ -37,7 +37,7 @@ export default function MobileBookingBar({ price }: { price: number | null }) {
               <>
                 <span className="block text-[10px] font-semibold uppercase tracking-wider text-neutral-500">From</span>
                 <span className="text-xl font-bold text-brand-accent">{formatRand(price)}</span>
-                <span className="text-sm text-neutral-500"> pp</span>
+                <span className="text-sm text-neutral-500"> pp · ≈&nbsp;{formatUsd(price)}</span>
               </>
             )}
           </div>

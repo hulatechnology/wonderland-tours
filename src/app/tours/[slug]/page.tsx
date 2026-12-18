@@ -7,7 +7,7 @@ import TourBooking from "@/components/TourBooking";
 import TourFlow from "@/components/TourFlow";
 import TourCard from "@/components/TourCard";
 import GuestGallery from "@/components/GuestGallery";
-import { formatRand, PRICING_RULES } from "@/lib/price";
+import { formatRand, formatUsd, PRICING_RULES, USD_NOTE } from "@/lib/price";
 import DiscountChips from "@/components/DiscountChips";
 import MobileBookingBar from "@/components/MobileBookingBar";
 import SectionTag, { TagRow, Placeholder } from "@/components/SectionTag";
@@ -78,7 +78,7 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
     { Icon: ClockIcon, label: "Duration", value: tour.options.map((o) => o.hours).filter((v, i, a) => a.indexOf(v) === i).join(" or ") },
     { Icon: CalendarIcon, label: "Start", value: firstOption.start ?? "Flexible" },
     { Icon: PeopleIcon, label: "Group", value: "Private, 2 to 4 people, or group tours of up to 12" },
-    { Icon: TagIcon, label: "Price", value: price === null ? "On request" : `From ${formatRand(price)} pp` },
+    { Icon: TagIcon, label: "Price", value: price === null ? "On request" : `From ${formatRand(price)} (≈\u00a0${formatUsd(price)}) pp` },
   ];
 
   return (
@@ -214,17 +214,21 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
                       {o.priceNote && <span className="block text-xs text-neutral-500">{o.priceNote}</span>}
                       {o.familyPrice && (
                         <span className="mt-1 inline-block rounded-full bg-brand-honey px-3 py-1 text-xs font-bold text-brand-dark">
-                          Family of 4: {formatRand(o.familyPrice)}
+                          Family of 4: {formatRand(o.familyPrice)} (≈&nbsp;{formatUsd(o.familyPrice)})
                         </span>
                       )}
                     </td>
                     <td className="py-2 text-right font-bold text-brand-accent">
                       {o.fromZAR === null ? "On request" : `From ${formatRand(o.fromZAR)} pp`}
+                      {o.fromZAR !== null && (
+                        <span className="block text-xs font-medium text-neutral-500">≈&nbsp;{formatUsd(o.fromZAR)} pp</span>
+                      )}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            {price !== null && <p className="mt-3 text-xs text-neutral-600">{USD_NOTE}</p>}
             {tour.standardPricing ? (
               <ul className="mt-3 space-y-1 text-xs text-neutral-600">
                 {PRICING_RULES.map((r) => (

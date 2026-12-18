@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Tour } from "@/data/types";
 import { fromPrice } from "@/data/tours";
-import { formatRand } from "@/lib/price";
+import { formatRand, formatUsd } from "@/lib/price";
 import { ClockIcon } from "@/components/Icons";
 import SectionTag, { Placeholder } from "@/components/SectionTag";
 
@@ -55,16 +55,19 @@ export default function TourCard({ tour, featured = false, number }: { tour: Tou
         <p className={`mt-2 text-sm text-neutral-600 ${featured ? "sm:text-base" : "line-clamp-2"}`}>{tour.tagline}</p>
         {familyPrice && (
           <span className="mt-3 self-start rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white">
-            Family of 4: {formatRand(familyPrice)}
+            Family of 4: {formatRand(familyPrice)} (≈&nbsp;{formatUsd(familyPrice)})
           </span>
         )}
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
           {price === null ? (
             <span className="rounded-full bg-brand-sand px-3.5 py-1.5 text-sm font-bold text-brand-accent ring-1 ring-brand-honey/50">Price on request</span>
           ) : (
-            <span className="rounded-full bg-brand-honey px-3.5 py-1.5 text-sm text-brand-dark">
-              From <span className="text-base font-bold">{formatRand(price)}</span> pp
-            </span>
+            <div>
+              <span className="inline-block rounded-full bg-brand-honey px-3.5 py-1.5 text-sm text-brand-dark">
+                From <span className="text-base font-bold">{formatRand(price)}</span> pp
+              </span>
+              <span className="mt-1 block pl-3.5 text-xs font-medium text-neutral-500">≈&nbsp;{formatUsd(price)} pp</span>
+            </div>
           )}
           <span className="shrink-0 rounded-full bg-brand-dark px-4 py-2 text-xs font-bold text-white transition group-hover:bg-brand-accent">
             View tour

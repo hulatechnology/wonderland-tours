@@ -4,6 +4,7 @@ import Link from "next/link";
 import GuestGallery from "@/components/GuestGallery";
 import { TagRow } from "@/components/SectionTag";
 import type { Photo } from "@/data/types";
+import { formatRand, formatUsd, USD_NOTE } from "@/lib/price";
 import { waLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
     "Red Stone Studio is a self-catering loft apartment for solo travellers or couples, a few minutes' walk from the beach in Muizenberg, Cape Town. R1,000 per night.",
   alternates: { canonical: "/stay" },
 };
+
+const NIGHTLY_ZAR = 1000;
 
 const STAY_MESSAGE = "Hi Cape Wonderland Tours! I'd like to ask about staying at Red Stone Studio.";
 
@@ -116,9 +119,11 @@ export default function StayPage() {
           <div className="space-y-5 rounded-2xl bg-brand-sand p-6 md:sticky md:top-24">
             <TagRow n="6.5" />
             <p className="text-brand-dark">
-              <span className="text-3xl font-semibold">R1,000</span> per night
+              <span className="text-3xl font-semibold">{formatRand(NIGHTLY_ZAR)}</span> per night
+              <span className="block text-sm font-medium">≈&nbsp;{formatUsd(NIGHTLY_ZAR)} per night</span>
             </p>
             <p className="text-sm font-semibold text-brand-dark">Minimum stay: 2 nights</p>
+            <p className="text-xs text-neutral-600">{USD_NOTE}</p>
             <a
               href={waLink(STAY_MESSAGE)}
               target="_blank"

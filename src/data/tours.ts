@@ -1,3 +1,4 @@
+import { formatUsd } from "@/lib/price";
 import type { Tour } from "./types";
 
 // Stop times are estimates for the client to correct. Prices are the client's own "from" prices.
@@ -150,7 +151,7 @@ export const tours: Tour[] = [
   },
   {
     slug: "winelands-tour",
-    alerts: ["The first tasting is included. Further tastings usually cost R100 to R280 each."],
+    alerts: [`The first tasting is included. Further tastings usually cost R100 to R280 (≈\u00a0${formatUsd(100)} to ${formatUsd(280)}) each.`],
     tag: "Tasting included",
     name: "Winelands Tour",
     image: "/images/tours/winelands.jpg",
@@ -199,7 +200,7 @@ export const tours: Tour[] = [
     ],
     included: [PRIVATE_GUIDE, PICKUP, "One wine tasting"],
     notIncluded: [
-      "Further tastings (usually R100 to R280 each)",
+      `Further tastings (usually R100 to R280 each, ≈\u00a0${formatUsd(100)} to ${formatUsd(280)})`,
       "Food pairings, platters and lunch",
     ],
     bring: [

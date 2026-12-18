@@ -4,7 +4,7 @@ import { useState } from "react";
 import Stepper from "@/components/Stepper";
 import DiscountChips from "@/components/DiscountChips";
 import SectionTag from "@/components/SectionTag";
-import { formatRand } from "@/lib/price";
+import { formatRand, formatUsd } from "@/lib/price";
 import { bookingMessage, tourEnquiryMessage, waLink } from "@/lib/whatsapp";
 import type { Tour } from "@/data/types";
 
@@ -55,6 +55,7 @@ export default function TourBooking({ tour, tag }: { tour: Tour; tag?: string })
         ) : (
           <p className="text-neutral-500">
             From <span className="text-3xl font-bold text-brand-accent">{formatRand(option.fromZAR)}</span> per person
+            <span className="block text-sm font-medium">≈&nbsp;{formatUsd(option.fromZAR)} per person</span>
           </p>
         )}
         {tour.standardPricing && <DiscountChips className="mt-3" />}
@@ -95,6 +96,7 @@ export default function TourBooking({ tour, tag }: { tour: Tour; tag?: string })
                       <span className="block text-[10px] font-medium uppercase tracking-wider text-neutral-500">From</span>
                       <span className="font-bold text-brand-accent">{formatRand(o.fromZAR)}</span>
                       <span className="text-xs text-neutral-500"> pp</span>
+                      <span className="block text-xs text-neutral-500">≈&nbsp;{formatUsd(o.fromZAR)}</span>
                     </>
                   )}
                 </div>
@@ -102,7 +104,7 @@ export default function TourBooking({ tour, tag }: { tour: Tour; tag?: string })
               {o.priceNote && <p className="mt-1.5 text-xs text-neutral-600">{o.priceNote}</p>}
               {o.familyPrice && (
                 <p className="mt-2 inline-block rounded-full bg-brand-honey px-3 py-1 text-xs font-bold text-brand-dark">
-                  Family of 4: {formatRand(o.familyPrice)}
+                  Family of 4: {formatRand(o.familyPrice)} (≈&nbsp;{formatUsd(o.familyPrice)})
                 </p>
               )}
               {o.whatAwaits && active && (
