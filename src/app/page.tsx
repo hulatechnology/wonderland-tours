@@ -107,13 +107,13 @@ export default function Home() {
 
       {/* Meet your hosts */}
       <section className="bg-brand-sand py-20">
-        <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 md:grid-cols-2 md:gap-16">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 md:grid-cols-[360px_1fr] md:gap-16">
+          <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-2xl md:max-w-none">
             <Image
               src="/images/site/andre-alyson.jpg"
               alt="Andre and Alyson Steenkamp"
               fill
-              sizes="(min-width: 768px) 480px, 90vw"
+              sizes="(min-width: 768px) 360px, 90vw"
               className="object-cover"
             />
           </div>

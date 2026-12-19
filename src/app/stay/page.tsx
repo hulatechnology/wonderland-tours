@@ -42,22 +42,27 @@ const NEARBY = ["Surfers Corner", "Coffee shops", "Restaurants", "Supermarket", 
 export default function StayPage() {
   return (
     <div>
-      <section className="relative flex h-[320px] items-end overflow-hidden bg-brand-dark text-white sm:h-[380px]">
-        <Image
-          src="/images/stay/bedroom.jpg"
-          alt="The bedroom at Red Stone Studio"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[50%_48%]"
-        />
-        <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/30 to-transparent" />
-        <div className="relative mx-auto w-full max-w-6xl px-4 pb-10 pt-28">
-          <TagRow n="6.1" />
-          <h1 className="text-4xl font-medium sm:text-5xl">Red Stone Studio</h1>
-          <p className="mt-3 max-w-xl text-lg text-white/85">
-            A self-catering loft in Muizenberg, a few minutes&apos; walk from the beach.
-          </p>
+      <section className="bg-brand-sand">
+        <div className="mx-auto grid max-w-5xl items-center gap-8 px-4 py-10 md:grid-cols-[1fr_380px] md:gap-14 md:py-14">
+          <div>
+            <TagRow n="6.1" />
+            <p className="text-sm font-semibold uppercase tracking-wider text-brand-accent">Stay with us in Muizenberg</p>
+            <h1 className="mt-2 text-4xl font-medium text-brand-dark sm:text-5xl">Red Stone Studio</h1>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-neutral-700">
+              A self-catering loft in Muizenberg, a few minutes&apos; walk from the beach.
+            </p>
+          </div>
+          <div className="relative order-first mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-2xl md:order-none md:max-w-none">
+            <Image
+              src="/images/stay/bedroom.jpg"
+              alt="The bedroom at Red Stone Studio"
+              fill
+              priority
+              quality={95}
+              sizes="(min-width: 768px) 380px, 90vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </section>
 
