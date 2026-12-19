@@ -1,0 +1,87 @@
+{
+  "name": "Red Stone Studio",
+  "subtitle": "A self-catering loft in Muizenberg, a few minutes' walk from the beach.",
+  "heroPhoto": "/images/stay/bedroom.jpg",
+  "nightlyZAR": 1000,
+  "minNights": 2,
+  "aboutParagraphs": [
+    "Red Stone Studio is a fully equipped, self-catering loft apartment located just a few minutes' walk from the beach. It is approximately 38 m² in total and is an ideal retreat for solo travellers or couples.",
+    "The studio is on the first level. Guests enter privately through the front gate and front door, with a flight of stairs leading up to the studio."
+  ],
+  "photos": [
+    {
+      "src": "/images/stay/bedroom.jpg",
+      "alt": "Double bed with yellow and protea cushions",
+      "place": "Bedroom"
+    },
+    {
+      "src": "/images/stay/kitchenette.jpg",
+      "alt": "Kitchenette with fridge, gas hob and sink",
+      "place": "Kitchenette"
+    },
+    {
+      "src": "/images/stay/dining.jpg",
+      "alt": "Dining table for two beside the kitchen counter",
+      "place": "Dining area",
+      "position": "85% 50%"
+    },
+    {
+      "src": "/images/stay/dressing-table.jpg",
+      "alt": "White desk and mirror next to the bed",
+      "place": "Reading and study nook"
+    },
+    {
+      "src": "/images/stay/bedroom-tv.jpg",
+      "alt": "Bedroom with wall-mounted TV, chest of drawers and cupboard",
+      "place": "Bedroom and TV",
+      "position": "40% 50%"
+    },
+    {
+      "src": "/images/stay/bathroom.jpg",
+      "alt": "Bathroom with basin, toilet and shower",
+      "place": "Bathroom"
+    },
+    {
+      "src": "/images/stay/shower.jpg",
+      "alt": "Basin and glass-doored shower",
+      "place": "Shower"
+    },
+    {
+      "src": "/images/stay/stairs.jpg",
+      "alt": "Carpeted stairs leading up to the studio",
+      "place": "Stairs to the studio"
+    },
+    {
+      "src": "/images/stay/entrance.jpg",
+      "alt": "Front door in a red brick wall, with potted plants",
+      "place": "Front door"
+    }
+  ],
+  "rooms": [
+    {
+      "name": "Bedroom",
+      "detail": "Double bed, two reading/study nooks and a TV"
+    },
+    {
+      "name": "Living area",
+      "detail": "Fully equipped kitchenette, lounge with a sleeper couch, and dining area"
+    },
+    {
+      "name": "Bathroom",
+      "detail": "Shower and toilet"
+    },
+    {
+      "name": "Outdoor space",
+      "detail": "Shared with the host"
+    }
+  ],
+  "nearbyText": "All within a 10-minute walk:",
+  "nearby": [
+    "Surfers Corner",
+    "Coffee shops",
+    "Restaurants",
+    "Supermarket",
+    "Launderette"
+  ],
+  "nearbyMore": "You can also explore nearby Zandvlei and mountain paths featuring views of False Bay."
+}

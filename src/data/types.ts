@@ -49,4 +49,70 @@ export interface Tour {
   gallery: Photo[];
   priceOnRequest?: boolean;
   standardPricing?: boolean; // shows the usual per-person rules (min 2, discounts, supplement)
+  hidden?: boolean; // switched off in the admin: not shown anywhere on the site
+}
+
+// ---- Content edited in the admin (/admin). Stored as JSON in src/content/. ----
+
+export interface Person {
+  name: string;
+  role: string;
+  phone: string; // as shown, e.g. "+27 68 956 5342"
+}
+
+export interface Settings {
+  whatsappNumber: string; // as typed in the admin, e.g. "+27 68 956 5342"
+  email: string;
+  people: Person[];
+  zarPerUsd: number;
+  usdNote: string;
+  pricingRules: string[];
+  discountChips: string[];
+}
+
+export interface TextCard {
+  lead?: string;
+  title: string;
+  body: string;
+}
+
+export interface Pages {
+  home: {
+    heroPhoto: string;
+    heroTitle: string;
+    heroText: string;
+    reasons: TextCard[];
+    toursHeading: string;
+    toursText: string;
+    hostsPhoto: string;
+    hostsHeading: string;
+    hostsText: string;
+    stepsHeading: string;
+    steps: TextCard[];
+  };
+  tours: { heading: string; text: string };
+  about: {
+    heading: string;
+    heroPhoto: string;
+    paragraphs: string[];
+    signoff: string;
+    photo: string;
+    facts: { label: string; value: string }[];
+  };
+  contact: { heading: string; text: string; mapHeading: string; mapText: string };
+  footer: { text: string };
+}
+
+export interface Stay {
+  name: string;
+  subtitle: string;
+  heroPhoto: string;
+  nightlyZAR: number;
+  minNights: number;
+  aboutParagraphs: string[];
+  photos: Photo[];
+  rooms: { name: string; detail: string }[];
+  nearbyText: string;
+  nearby: string[];
+  nearbyMore: string;
 }

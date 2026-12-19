@@ -1,6 +1,9 @@
-// WhatsApp number that receives bookings, in international format (no +, no spaces).
-// TEMPORARY: Andre's number from the old site. Replace with the booking number from the client.
-export const WHATSAPP_NUMBER = "27689565342";
+import settingsData from "@/content/settings.json";
+import type { Settings } from "@/data/types";
+import { phoneDigits } from "@/lib/site";
+
+// WhatsApp number that receives bookings, edited in the admin. Links need it as digits only: 27689565342.
+export const WHATSAPP_NUMBER = phoneDigits((settingsData as Settings).whatsappNumber);
 
 export function waLink(message: string, number: string = WHATSAPP_NUMBER): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;

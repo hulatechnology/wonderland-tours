@@ -41,14 +41,14 @@ export default function GuestGallery({ photos, layout = "grid", gridClassName }:
       key={photo.src}
       type="button"
       onClick={() => setOpen(i)}
-      aria-label={`View photo: ${photo.alt}`}
+      aria-label={`View photo: ${photo.alt || photo.place}`}
       className={`group relative aspect-[3/4] overflow-hidden rounded-2xl bg-neutral-200 text-left ${
         layout === "scroll" ? "w-44 shrink-0 snap-start sm:w-56" : "w-full"
       }`}
     >
       <Image
         src={photo.src}
-        alt={photo.alt}
+        alt={photo.alt || photo.place}
         fill
         sizes="(min-width: 640px) 256px, 176px"
         className="object-cover transition duration-300 group-hover:scale-105"
@@ -97,7 +97,7 @@ export default function GuestGallery({ photos, layout = "grid", gridClassName }:
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={current.alt}
+          aria-label={current.alt || current.place}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
           onClick={() => setOpen(null)}
         >
@@ -108,7 +108,7 @@ export default function GuestGallery({ photos, layout = "grid", gridClassName }:
             <Image
               key={current.src}
               src={current.src}
-              alt={current.alt}
+              alt={current.alt || current.place}
               fill
               sizes="(min-width: 768px) 768px, 100vw"
               quality={95}

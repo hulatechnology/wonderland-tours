@@ -7,22 +7,14 @@ import { formatRand, formatUsd } from "@/lib/price";
 import { PeopleIcon, CarIcon, PinIcon } from "@/components/Icons";
 import { waLink, GENERAL_ENQUIRY_MESSAGE } from "@/lib/whatsapp";
 import SectionTag, { TagRow } from "@/components/SectionTag";
+import { pages } from "@/lib/content";
+
+const home = pages.home;
+const REASON_ICONS = [PeopleIcon, CarIcon, PinIcon];
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
-
-const REASONS = [
-  { Icon: PeopleIcon, lead: "Private,", title: "just your group", body: "Private tours for 2 to 4 people in an air-conditioned vehicle, and group tours of up to 12." },
-  { Icon: CarIcon, lead: "Free", title: "city-centre pickup", body: "We collect you from your hotel in the Cape Town CBD, and further out for a small surcharge." },
-  { Icon: PinIcon, lead: "Your day,", title: "your way", body: "Linger where you love it, skip what you don't. Every tour can be personalised." },
-];
-
-const STEPS = [
-  { title: "Pick a tour", body: "Choose your tour, date and group size." },
-  { title: "Send it on WhatsApp", body: "Your booking details fill in automatically. Just tap send." },
-  { title: "We confirm", body: "Andre confirms your date and pickup time, and you're set." },
-];
 
 export default function Home() {
   const lowest = Math.min(...tours.map(fromPrice).filter((p): p is number => p !== null));
@@ -32,7 +24,7 @@ export default function Home() {
       {/* Hero */}
       <section className="relative flex h-[520px] items-end sm:h-[620px] overflow-hidden bg-brand-dark text-white">
         <Image
-          src="/images/site/hero.jpg"
+          src={home.heroPhoto}
           alt="Camps Bay beach below the Twelve Apostles mountains"
           fill
           priority
@@ -46,10 +38,10 @@ export default function Home() {
             Private tours from {formatRand(lowest)} (≈&nbsp;{formatUsd(lowest)}) pp
           </p>
           <h1 className="max-w-2xl text-4xl font-medium leading-tight sm:text-6xl">
-            <SectionTag n="1.1" />Private day tours of the Western Cape, with a local guide.
+            <SectionTag n="1.1" />{home.heroTitle}
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/85">
-            Cape Point, the Winelands, the Big Five and more, from our home in Muizenberg, Cape Town.
+            {home.heroText}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -74,8 +66,10 @@ export default function Home() {
       <section className="bg-brand-dark">
         <TagRow n="1.2" className="mx-auto max-w-6xl px-4 pt-6 -mb-6" />
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
-          {REASONS.map(({ Icon, lead, title, body }) => (
-            <div key={title} className="flex gap-4">
+          {home.reasons.map(({ lead, title, body }, i) => {
+            const Icon = REASON_ICONS[i % REASON_ICONS.length];
+            return (
+            <div key={i} className="flex gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-brand-honey">
                 <Icon className="h-6 w-6" />
               </span>
@@ -86,16 +80,17 @@ export default function Home() {
                 <p className="mt-1 text-sm leading-relaxed text-neutral-300">{body}</p>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
       {/* Tours */}
       <section className="mx-auto max-w-6xl px-4 py-20">
         <div className="mb-10 text-center">
-          <h2 className="text-3xl font-medium text-brand-dark sm:text-4xl"><SectionTag n="1.3" />Our tours</h2>
+          <h2 className="text-3xl font-medium text-brand-dark sm:text-4xl"><SectionTag n="1.3" />{home.toursHeading}</h2>
           <p className="mx-auto mt-3 max-w-xl text-neutral-600">
-            Full and half-day tours across the Western Cape. Prices are per person.
+            {home.toursText}
           </p>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -110,7 +105,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 md:grid-cols-[360px_1fr] md:gap-16">
           <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-2xl md:max-w-none">
             <Image
-              src="/images/site/andre-alyson.jpg"
+              src={home.hostsPhoto}
               alt="Andre and Alyson Steenkamp"
               fill
               sizes="(min-width: 768px) 360px, 90vw"
@@ -118,12 +113,9 @@ export default function Home() {
             />
           </div>
           <div>
-            <h2 className="text-3xl font-medium text-brand-dark sm:text-4xl"><SectionTag n="1.4" />Meet Andre &amp; Alyson</h2>
+            <h2 className="text-3xl font-medium text-brand-dark sm:text-4xl"><SectionTag n="1.4" />{home.hostsHeading}</h2>
             <p className="mt-5 leading-relaxed text-neutral-700">
-              Andre is your guide and driver. He loves sharing the history, the wildlife and the
-              flowers of the Western Cape with people from all over the world. Alyson looks after
-              bookings. We live in Muizenberg on the False Bay coast, close to many of the
-              places we&apos;ll show you.
+              {home.hostsText}
             </p>
             <Link
               href="/about"
@@ -138,10 +130,10 @@ export default function Home() {
       {/* How booking works */}
       <section className="bg-white py-16 text-brand-dark">
         <div className="mx-auto max-w-5xl px-4">
-          <h2 className="text-center text-3xl font-medium sm:text-4xl"><SectionTag n="1.5" />How booking works</h2>
+          <h2 className="text-center text-3xl font-medium sm:text-4xl"><SectionTag n="1.5" />{home.stepsHeading}</h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="text-center">
+            {home.steps.map((s, i) => (
+              <li key={i} className="text-center">
                 <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand-honey font-display text-lg font-semibold text-brand-dark">
                   {i + 1}
                 </span>

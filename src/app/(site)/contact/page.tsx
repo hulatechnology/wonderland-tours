@@ -3,6 +3,9 @@ import { EMAIL, PEOPLE } from "@/lib/site";
 import { GENERAL_ENQUIRY_MESSAGE, waLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/TourBooking";
 import SectionTag, { TagRow } from "@/components/SectionTag";
+import { pages } from "@/lib/content";
+
+const contact = pages.contact;
 
 export const metadata: Metadata = {
   title: "Contact | Cape Wonderland Tours",
@@ -13,10 +16,9 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14">
-      <h1 className="text-4xl font-medium text-brand-dark"><SectionTag n="4.1" />Contact us</h1>
+      <h1 className="text-4xl font-medium text-brand-dark"><SectionTag n="4.1" />{contact.heading}</h1>
       <p className="mt-3 max-w-2xl text-neutral-600">
-        The quickest way to book is WhatsApp. Tell us the tour, your date and your group size, and
-        we&apos;ll confirm. Booking ahead is a good idea, especially in summer.
+        {contact.text}
       </p>
 
       <TagRow n="4.2" className="mt-8" />
@@ -53,9 +55,9 @@ export default function ContactPage() {
       )}
 
       <div className="mt-10">
-        <h2 className="text-2xl font-medium text-brand-dark"><SectionTag n="4.3" />Where we are</h2>
+        <h2 className="text-2xl font-medium text-brand-dark"><SectionTag n="4.3" />{contact.mapHeading}</h2>
         <p className="mt-1 text-sm text-neutral-600">
-          We&apos;re based in Muizenberg. Pickup is free in the Cape Town city centre (CBD).
+          {contact.mapText}
         </p>
         <div className="mt-4 aspect-[16/9] overflow-hidden rounded-2xl ring-1 ring-black/10">
           <iframe

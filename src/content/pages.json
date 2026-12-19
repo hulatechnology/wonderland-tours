@@ -1,0 +1,88 @@
+{
+  "home": {
+    "heroPhoto": "/images/site/hero.jpg",
+    "heroTitle": "Private day tours of the Western Cape, with a local guide.",
+    "heroText": "Cape Point, the Winelands, the Big Five and more, from our home in Muizenberg, Cape Town.",
+    "reasons": [
+      {
+        "lead": "Private,",
+        "title": "just your group",
+        "body": "Private tours for 2 to 4 people in an air-conditioned vehicle, and group tours of up to 12."
+      },
+      {
+        "lead": "Free",
+        "title": "city-centre pickup",
+        "body": "We collect you from your hotel in the Cape Town CBD, and further out for a small surcharge."
+      },
+      {
+        "lead": "Your day,",
+        "title": "your way",
+        "body": "Linger where you love it, skip what you don't. Every tour can be personalised."
+      }
+    ],
+    "toursHeading": "Our tours",
+    "toursText": "Full and half-day tours across the Western Cape. Prices are per person.",
+    "hostsPhoto": "/images/site/andre-alyson.jpg",
+    "hostsHeading": "Meet Andre & Alyson",
+    "hostsText": "Andre is your guide and driver. He loves sharing the history, the wildlife and the flowers of the Western Cape with people from all over the world. Alyson looks after bookings. We live in Muizenberg on the False Bay coast, close to many of the places we'll show you.",
+    "stepsHeading": "How booking works",
+    "steps": [
+      {
+        "title": "Pick a tour",
+        "body": "Choose your tour, date and group size."
+      },
+      {
+        "title": "Send it on WhatsApp",
+        "body": "Your booking details fill in automatically. Just tap send."
+      },
+      {
+        "title": "We confirm",
+        "body": "Andre confirms your date and pickup time, and you're set."
+      }
+    ]
+  },
+  "tours": {
+    "heading": "Our tours",
+    "text": "Every tour is private, for 2 to 4 people, with free pickup in the Cape Town city centre. Prices are per person. Bigger groups and custom tours can be arranged."
+  },
+  "about": {
+    "heading": "About us",
+    "heroPhoto": "/images/site/kalk-bay.jpg",
+    "paragraphs": [
+      "Hi, I am Andre Steenkamp and tourism is not just my job - it's my calling. For a number of years I have learnt from experts in the Tourism Industry.",
+      "Every day I get to do what I love: meet wonderful people from all over the world, share our rich history and show off our beautiful animals, flora and fauna and take them on a Wonderland Tour in and around the Western Cape.",
+      "I am supported by my wife Alyson, who's been in finance and business support in the Environmental/Conservation Sector for many years.",
+      "We offer private tours for 2 to 4 people, and group tours of up to 12. We live in Muizenberg on the False Bay coast, which is close to many of the best places in the Cape.",
+      "I hope we can take a Wonderland Tour together and explore this Rainbow Nation. South Africa has so much to offer."
+    ],
+    "signoff": "Andre & Alyson",
+    "photo": "/images/site/andre-alyson.jpg",
+    "facts": [
+      {
+        "label": "Based in",
+        "value": "Muizenberg, on the False Bay coast"
+      },
+      {
+        "label": "Group size",
+        "value": "Private tours for 2 to 4, group tours of up to 12"
+      },
+      {
+        "label": "Vehicle",
+        "value": "Air-conditioned"
+      },
+      {
+        "label": "Tours",
+        "value": "Full and half-day tours, plus custom trips"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Contact us",
+    "text": "The quickest way to book is WhatsApp. Tell us the tour, your date and your group size, and we'll confirm. Booking ahead is a good idea, especially in summer.",
+    "mapHeading": "Where we are",
+    "mapText": "We're based in Muizenberg. Pickup is free in the Cape Town city centre (CBD)."
+  },
+  "footer": {
+    "text": "Private day tours of the Western Cape, from our home in Muizenberg."
+  }
+}

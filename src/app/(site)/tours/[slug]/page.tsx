@@ -149,10 +149,10 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
             <p className="text-lg leading-relaxed text-neutral-700">{tour.intro}</p>
           </div>
 
-          {tour.alerts && (
+          {!!tour.alerts?.length && (
             <div className="mt-6 space-y-2">
               <TagRow n={n(5)} className="-mb-2" />
-              {tour.alerts.map((a) => (
+              {tour.alerts!.map((a) => (
                 <div key={a} className="flex gap-3 rounded-xl border border-brand-honey bg-brand-honey/10 px-4 py-3 text-sm font-medium text-brand-dark">
                   <AlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" />
                   <span>{a}</span>
@@ -182,11 +182,11 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
             </div>
           </div>
 
-          {tour.extras && (
+          {!!tour.extras?.length && (
             <div className="mt-8">
               <h2 className="text-xl font-medium text-brand-dark"><SectionTag n={n(9)} />Optional extras (additional charges)</h2>
               <ul className="mt-3 space-y-1.5 text-sm text-neutral-600">
-                {tour.extras.map((e) => (
+                {tour.extras!.map((e) => (
                   <li key={e} className="flex gap-2"><span className="text-brand-accent">+</span><span>{e}</span></li>
                 ))}
               </ul>
@@ -278,10 +278,10 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
             </div>
           </div>
 
-          {tour.notes && (
+          {!!tour.notes?.length && (
             <ul className="mt-6 space-y-1 text-xs text-neutral-500">
               <li><TagRow n={n(14)} className="-mb-1" /></li>
-              {tour.notes.map((n) => (
+              {tour.notes!.map((n) => (
                 <li key={n}>{n}</li>
               ))}
             </ul>

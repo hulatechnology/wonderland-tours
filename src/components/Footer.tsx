@@ -2,7 +2,8 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import SectionTag, { TagRow } from "@/components/SectionTag";
 import { tours } from "@/data/tours";
-import { EMAIL, PEOPLE } from "@/lib/site";
+import { pages } from "@/lib/content";
+import { EMAIL, GOOGLE_PROFILE_URL, PEOPLE } from "@/lib/site";
 import { waLink, GENERAL_ENQUIRY_MESSAGE } from "@/lib/whatsapp";
 
 export default function Footer() {
@@ -13,7 +14,7 @@ export default function Footer() {
           <TagRow n="5.2" />
           <Logo light />
           <p className="mt-4 text-sm leading-relaxed text-neutral-400">
-            Private day tours of the Western Cape, from our home in Muizenberg.
+            {pages.footer.text}
           </p>
         </div>
         <div className="md:col-span-2">
@@ -48,6 +49,13 @@ export default function Footer() {
                 WhatsApp us
               </a>
             </li>
+            {GOOGLE_PROFILE_URL && (
+              <li>
+                <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-brand-honey">
+                  Find us on Google
+                </a>
+              </li>
+            )}
             <li><Link href="/stay" className="hover:text-brand-honey">Stay with us</Link></li>
             <li><Link href="/about" className="hover:text-brand-honey">About us</Link></li>
           </ul>

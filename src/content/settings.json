@@ -1,0 +1,30 @@
+{
+  "whatsappNumber": "+27 68 956 5342",
+  "email": "",
+  "people": [
+    {
+      "name": "Andre Steenkamp",
+      "role": "Tour guide and driver",
+      "phone": "+27 68 956 5342"
+    },
+    {
+      "name": "Alyson Steenkamp",
+      "role": "Bookings",
+      "phone": "+27 83 720 4717"
+    }
+  ],
+  "zarPerUsd": 17.7,
+  "usdNote": "Prices are charged in rand. US dollar amounts are approximate and change with the exchange rate.",
+  "pricingRules": [
+    "Prices are per person, with a minimum of 2 people.",
+    "Groups of more than 2 adults get 20% off.",
+    "Children under 13 pay half price.",
+    "A single traveller pays an 80% supplement.",
+    "Pickup is free in the Cape Town city centre (CBD). A small surcharge applies further out."
+  ],
+  "discountChips": [
+    "Kids under 13 half price",
+    "20% off 3+ adults",
+    "Free CBD pickup"
+  ]
+}
