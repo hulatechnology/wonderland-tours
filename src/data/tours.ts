@@ -380,7 +380,7 @@ export const tours: Tour[] = [
     slug: "township-tours",
     tag: "Local guides",
     name: "Township Tours",
-    image: "", // client asked for the old photo to be removed; waiting on a replacement
+    image: "/images/tours/township-old-beer-hall.jpg",
     tagline:
       "Walk through Langa with a local guide, then the stories of District Six or the Slave Lodge, and coffee at Truth.",
     highlights: [
@@ -426,7 +426,14 @@ export const tours: Tour[] = [
       { q: "Who leads the walk?", a: "Guides from the communities themselves, so you hear the stories first-hand." },
       { q: "Can we change what's included?", a: "Yes. Tours can be personalised to your interests." },
     ],
-    gallery: [],
+    gallery: [
+      { src: "/images/tours/township-old-beer-hall.jpg", alt: "Colourful mural on the Old Beer Hall in Langa", place: "Old Beer Hall, Langa" },
+      { src: "/images/tours/township-painted-houses.jpg", alt: "Row of houses painted with bright circles", place: "Painted houses" },
+      { src: "/images/tours/township-marimba.jpg", alt: "Marimba band playing in front of African art", place: "Marimba band" },
+      { src: "/images/tours/township-guga-sthebe.jpg", alt: "Mosaic entrance of the Guga S'thebe arts centre", place: "Guga S'thebe, Langa" },
+      { src: "/images/tours/township-street-food.jpg", alt: "Smiling woman preparing food at a street stall", place: "Street food" },
+      { src: "/images/tours/township-rainbow-path.jpg", alt: "Walking along a rainbow-painted pavement", place: "Township walk" },
+    ],
     standardPricing: true,
   },
   {

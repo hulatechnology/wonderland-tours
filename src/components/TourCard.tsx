@@ -18,7 +18,7 @@ export default function TourCard({ tour, featured = false, number }: { tour: Tou
   return (
     <Link
       href={`/tours/${tour.slug}`}
-      className={`group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-black/5 transition hover:shadow-lg ${
+      className={`group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/15 transition hover:shadow-lg ${
         featured ? "sm:col-span-2 ring-2 ring-brand-honey/60" : ""
       }`}
     >
