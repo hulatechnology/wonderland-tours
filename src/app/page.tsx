@@ -110,8 +110,8 @@ export default function Home() {
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 md:grid-cols-2 md:gap-16">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
             <Image
-              src="/images/site/kalk-bay.jpg"
-              alt="The False Bay coastline near Muizenberg"
+              src="/images/site/andre-alyson.jpg"
+              alt="Andre and Alyson Steenkamp"
               fill
               sizes="(min-width: 768px) 480px, 90vw"
               className="object-cover"
