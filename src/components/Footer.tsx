@@ -63,6 +63,10 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-neutral-500">
         © {new Date().getFullYear()} Cape Wonderland Tours
+        <span className="mx-2">·</span>
+        <Link href="/privacy" className="hover:text-brand-honey">Privacy Policy</Link>
+        <span className="mx-2">·</span>
+        <Link href="/terms" className="hover:text-brand-honey">Terms and Conditions</Link>
       </div>
     </footer>
   );

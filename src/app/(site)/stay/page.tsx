@@ -24,8 +24,7 @@ export default function StayPage() {
         <div className="mx-auto grid max-w-5xl items-center gap-8 px-4 py-10 md:grid-cols-[1fr_380px] md:gap-14 md:py-14">
           <div>
             <TagRow n="6.1" />
-            <p className="text-sm font-semibold uppercase tracking-wider text-brand-accent">Stay with us in Muizenberg</p>
-            <h1 className="mt-2 text-4xl font-medium text-brand-dark sm:text-5xl">{stay.name}</h1>
+            <h1 className="text-4xl font-medium text-brand-dark sm:text-5xl">{stay.name}</h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-neutral-700">
               {stay.subtitle}
             </p>

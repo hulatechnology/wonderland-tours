@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import TourCard from "@/components/TourCard";
-import { tours, fromPrice } from "@/data/tours";
-import { formatRand, formatUsd } from "@/lib/price";
+import { tours } from "@/data/tours";
 import { PeopleIcon, CarIcon, PinIcon } from "@/components/Icons";
 import { waLink, GENERAL_ENQUIRY_MESSAGE } from "@/lib/whatsapp";
 import SectionTag, { TagRow } from "@/components/SectionTag";
@@ -17,8 +16,6 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const lowest = Math.min(...tours.map(fromPrice).filter((p): p is number => p !== null));
-
   return (
     <div>
       {/* Hero */}
@@ -34,9 +31,6 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
         <div className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-32">
-          <p className="mb-4 inline-flex items-center rounded-full bg-brand-honey px-4 py-1.5 text-sm font-bold text-brand-dark shadow">
-            Private tours from {formatRand(lowest)} (≈&nbsp;{formatUsd(lowest)}) pp
-          </p>
           <h1 className="max-w-2xl text-4xl font-medium leading-tight sm:text-6xl">
             <SectionTag n="1.1" />{home.heroTitle}
           </h1>
