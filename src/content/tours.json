@@ -248,6 +248,26 @@
         "src": "/images/site/hero.jpg",
         "alt": "Camps Bay and the Twelve Apostles",
         "place": "Twelve Apostles"
+      },
+      {
+        "src": "/images/tours/city-bo-kaap.jpg",
+        "alt": "Colourful houses in the Bo-Kaap",
+        "place": "Bo-Kaap"
+      },
+      {
+        "src": "/images/tours/city-cable-car.jpg",
+        "alt": "The Table Mountain cable car above the city",
+        "place": "Table Mountain"
+      },
+      {
+        "src": "/images/tours/city-castle.jpg",
+        "alt": "Entrance to the Castle of Good Hope",
+        "place": "Castle of Good Hope"
+      },
+      {
+        "src": "/images/tours/city-city-hall.jpg",
+        "alt": "Cape Town City Hall on the Grand Parade",
+        "place": "City Hall"
       }
     ],
     "standardPricing": true
@@ -359,6 +379,26 @@
         "src": "/images/tours/winelands-estate.jpg",
         "alt": "Wine estate courtyard with a Cape Dutch gable",
         "place": "Constantia"
+      },
+      {
+        "src": "/images/tours/winelands-glass-vineyard.jpg",
+        "alt": "A glass of red wine above the vineyards",
+        "place": "Vineyards"
+      },
+      {
+        "src": "/images/tours/winelands-tasting.jpg",
+        "alt": "A wine tasting flight on an estate terrace",
+        "place": "Wine tasting"
+      },
+      {
+        "src": "/images/tours/winelands-terrace.jpg",
+        "alt": "Wine and macarons on a terrace with mountain views",
+        "place": "Estate terrace"
+      },
+      {
+        "src": "/images/tours/winelands-vineyard-sunset.jpg",
+        "alt": "Vineyards at sunset below the mountains",
+        "place": "Winelands sunset"
       }
     ],
     "standardPricing": true
@@ -448,6 +488,26 @@
         "src": "/images/tours/breede-road.jpg",
         "alt": "Open road past yellow canola fields",
         "place": "On the road"
+      },
+      {
+        "src": "/images/tours/breede-mountain-road.jpg",
+        "alt": "The road through the mountains",
+        "place": "Over the mountains"
+      },
+      {
+        "src": "/images/tours/breede-mountain-pass.jpg",
+        "alt": "A winding mountain pass",
+        "place": "Mountain pass"
+      },
+      {
+        "src": "/images/tours/breede-jasons-hill.jpg",
+        "alt": "A wine cellar in the Slanghoek valley",
+        "place": "Slanghoek Valley"
+      },
+      {
+        "src": "/images/tours/breede-farm-platter.jpg",
+        "alt": "A farm platter of cheese, crackers and fruit",
+        "place": "Lunch"
       }
     ],
     "standardPricing": true
@@ -542,6 +602,31 @@
         "src": "/images/tours/aquila.jpg",
         "alt": "Buffalo at a waterhole at Aquila",
         "place": "Aquila Game Reserve"
+      },
+      {
+        "src": "/images/tours/aquila-entrance.jpg",
+        "alt": "The Aquila Private Game Reserve entrance",
+        "place": "Aquila"
+      },
+      {
+        "src": "/images/tours/aquila-game-drive.jpg",
+        "alt": "Guests watching a rhino from the game drive vehicle",
+        "place": "Game drive"
+      },
+      {
+        "src": "/images/tours/aquila-lions.jpg",
+        "alt": "Lions resting in the bush",
+        "place": "Lions"
+      },
+      {
+        "src": "/images/tours/aquila-elephants.jpg",
+        "alt": "Two elephants on the grassland",
+        "place": "Elephants"
+      },
+      {
+        "src": "/images/tours/aquila-pool.jpg",
+        "alt": "Loungers beside a lodge swimming pool",
+        "place": "Pool"
       }
     ],
     "standardPricing": true
@@ -641,6 +726,31 @@
         "src": "/images/tours/whales.jpg",
         "alt": "Whale watching boat off the Hermanus coast",
         "place": "Hermanus"
+      },
+      {
+        "src": "/images/tours/whales-breach.jpg",
+        "alt": "A whale breaching out of the sea",
+        "place": "Whale watching"
+      },
+      {
+        "src": "/images/tours/whales-tail.jpg",
+        "alt": "A southern right whale tail above the water",
+        "place": "Whale watching"
+      },
+      {
+        "src": "/images/tours/whales-shark-cage.jpg",
+        "alt": "A great white shark beside the dive cage",
+        "place": "Shark cage diving"
+      },
+      {
+        "src": "/images/tours/whales-cage-boat.jpg",
+        "alt": "A shark swimming below the cage diving boat",
+        "place": "Shark cage diving"
+      },
+      {
+        "src": "/images/tours/whales-hermanus-cliffs.jpg",
+        "alt": "People watching a whale from the Hermanus cliffs",
+        "place": "Hermanus cliffs"
       }
     ],
     "standardPricing": true
@@ -834,6 +944,26 @@
         "src": "/images/tours/garden-route-lagoon.jpg",
         "alt": "Mountains reflected in a lagoon",
         "place": "Garden Route"
+      },
+      {
+        "src": "/images/tours/garden-route-coast.jpg",
+        "alt": "A lagoon and beach on the Garden Route coast",
+        "place": "Garden Route coast"
+      },
+      {
+        "src": "/images/tours/garden-route-forest-waterfall.jpg",
+        "alt": "A waterfall pool in the Tsitsikamma forest",
+        "place": "Tsitsikamma"
+      },
+      {
+        "src": "/images/tours/garden-route-cango-caves.jpg",
+        "alt": "Dripstone formations inside the Cango Caves",
+        "place": "Cango Caves"
+      },
+      {
+        "src": "/images/tours/garden-route-ostriches.jpg",
+        "alt": "Ostriches on a farm",
+        "place": "Oudtshoorn"
       }
     ],
     "priceOnRequest": true

@@ -10,7 +10,7 @@ import GuestGallery from "@/components/GuestGallery";
 import { formatRand, formatUsd, PRICING_RULES, USD_NOTE } from "@/lib/price";
 import DiscountChips from "@/components/DiscountChips";
 import MobileBookingBar from "@/components/MobileBookingBar";
-import SectionTag, { TagRow, Placeholder } from "@/components/SectionTag";
+import SectionTag, { TagRow, Placeholder, SHOW_OPEN_TAGS, SHOW_ALL_SECTION_NUMBERS } from "@/components/SectionTag";
 
 const MIN_PHOTOS = 6;
 import { ClockIcon, CalendarIcon, PeopleIcon, TagIcon, AlertIcon } from "@/components/Icons";
@@ -249,7 +249,7 @@ export default async function TourDetailPage({ params }: PageProps<"/tours/[slug
             {tour.gallery.length > 0 && (
               <GuestGallery photos={tour.gallery} gridClassName="grid grid-cols-2 gap-3 sm:grid-cols-3" />
             )}
-            {missingPhotos > 0 && (
+            {(SHOW_OPEN_TAGS || SHOW_ALL_SECTION_NUMBERS) && missingPhotos > 0 && (
               <div className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${tour.gallery.length > 0 ? "mt-3" : ""}`}>
                 {Array.from({ length: missingPhotos }, (_, i) => (
                   <Placeholder
