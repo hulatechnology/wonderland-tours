@@ -79,7 +79,14 @@ export default function TermsPage() {
         {
           heading: `Staying at ${stay.name}`,
           list: [
-            `The minimum stay is ${stay.minNights} nights. Check-in and check-out times and the house rules are sent to you with your booking confirmation.`,
+            [
+              `The minimum stay is ${stay.minNights} ${stay.minNights === 1 ? "night" : "nights"}.`,
+              stay.checkIn.trim() && `Check-in is from ${stay.checkIn.trim()}.`,
+              stay.checkOut.trim() && `Check-out is by ${stay.checkOut.trim()}.`,
+              "The house rules are sent to you with your booking confirmation.",
+            ]
+              .filter(Boolean)
+              .join(" "),
             "The studio is self-catering. The outdoor space is shared with your hosts.",
             "Guests are responsible for any damage caused during their stay, beyond normal wear and tear.",
           ],

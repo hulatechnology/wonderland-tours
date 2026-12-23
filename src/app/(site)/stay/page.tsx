@@ -99,6 +99,12 @@ export default function StayPage() {
               <span className="block text-sm font-medium">≈&nbsp;{formatUsd(NIGHTLY_ZAR)} per night</span>
             </p>
             <p className="text-sm font-semibold text-brand-dark">{`Minimum stay: ${stay.minNights} ${stay.minNights === 1 ? "night" : "nights"}`}</p>
+            {(stay.checkIn.trim() || stay.checkOut.trim()) && (
+              <p className="text-sm font-semibold text-brand-dark">
+                {stay.checkIn.trim() && <span className="block">Check-in from {stay.checkIn.trim()}</span>}
+                {stay.checkOut.trim() && <span className="block">Check-out by {stay.checkOut.trim()}</span>}
+              </p>
+            )}
             <p className="text-xs text-neutral-600">{USD_NOTE}</p>
             <a
               href={waLink(STAY_MESSAGE)}

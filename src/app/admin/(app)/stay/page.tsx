@@ -24,6 +24,11 @@ export default function StayAdmin() {
         <NumberField label="Minimum stay, in nights" value={stay.minNights} onChange={(v) => set({ minNights: v ?? 0 })} />
       </Section>
 
+      <Section title="Check-in and check-out">
+        <Text label="Check-in from" help='For example "3pm". Leave empty to hide it.' placeholder="3pm" value={stay.checkIn} onChange={(checkIn) => set({ checkIn })} />
+        <Text label="Check-out by" help='For example "12pm". Leave empty to hide it.' placeholder="12pm" value={stay.checkOut} onChange={(checkOut) => set({ checkOut })} />
+      </Section>
+
       <Section title="Top of the page">
         <Text label="Name of the place" value={stay.name} onChange={(name) => set({ name })} />
         <LongText label="One-line description" value={stay.subtitle} onChange={(subtitle) => set({ subtitle })} rows={2} />

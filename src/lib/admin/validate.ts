@@ -135,6 +135,8 @@ function checkStay(data: Json): Json {
   if (!s.name) fail("The place needs a name.");
   if (!money(s.nightlyZAR)) fail("The price per night must be a number.");
   if (!(typeof s.minNights === "number" && Number.isInteger(s.minNights) && s.minNights >= 1)) fail("The minimum stay must be a whole number of nights.");
+  if (!str(s.checkIn) || (s.checkIn as string).length > 40) fail("The check-in time should be short, for example 3pm.");
+  if (!str(s.checkOut) || (s.checkOut as string).length > 40) fail("The check-out time should be short, for example 12pm.");
   if (!photoPath(s.heroPhoto) || !s.heroPhoto) fail("The main photo is missing.");
   checkPhotos(s.photos, "Stay page");
   return data;

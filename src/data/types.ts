@@ -109,6 +109,8 @@ export interface Stay {
   heroPhoto: string;
   nightlyZAR: number;
   minNights: number;
+  checkIn: string; // e.g. "3pm"; empty = not shown
+  checkOut: string; // e.g. "12pm"; empty = not shown
   aboutParagraphs: string[];
   photos: Photo[];
   rooms: { name: string; detail: string }[];

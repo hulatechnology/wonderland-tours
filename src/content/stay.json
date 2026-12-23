@@ -4,6 +4,8 @@
   "heroPhoto": "/images/stay/bedroom.jpg",
   "nightlyZAR": 1000,
   "minNights": 2,
+  "checkIn": "3pm",
+  "checkOut": "12pm",
   "aboutParagraphs": [
     "Red Stone Studio is a fully equipped, self-catering loft apartment located just a few minutes' walk from the beach. It is approximately 38 m² in total and is an ideal retreat for solo travellers or couples.",
     "The studio is on the first level. Guests enter privately through the front gate and front door, with a flight of stairs leading up to the studio."
